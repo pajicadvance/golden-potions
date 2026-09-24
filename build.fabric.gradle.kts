@@ -114,8 +114,6 @@ dependencies {
 }
 
 loom {
-    accessWidenerPath = rootProject.file("src/main/resources/aw/${sc.current.project.substringBefore('-')}.ct")
-
     decompilerOptions.named("vineflower") {
         options.put("mark-corresponding-synthetics", "1")
     }
@@ -124,6 +122,12 @@ loom {
         preferGradleTask = true
         generateRunConfig = true
         runDirectory = rootProject.file("run/${sc.current.version.replace(".", "_")}_fabric/")
+    }
+}
+
+fabricApi {
+    configureDataGeneration {
+        client = true
     }
 }
 
