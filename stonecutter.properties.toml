@@ -10,7 +10,7 @@ mod.license = "MIT"
 
 # links
 mod.sources_url = "https://github.com/pajicadvance/golden-potions"
-mod.homepage_url = "https://modrinth.com/mod/golden-potions"
+mod.homepage_url = "https://pajic.xyz/projects/"
 mod.issues_url = "https://github.com/pajicadvance/golden-potions/issues"
 mod.discord_url = "https://discord.gg/5RkzS66zWb"
 
@@ -23,10 +23,10 @@ publish.env.cf.server = true
 publish.dry_run = false
 
 # loom
-loomx.loom_version = "1.17-SNAPSHOT"
+loomx.loom_version = "1.19-SNAPSHOT"
 
 # dependencies
-loader.fabric = "0.19.5"
+loader.fabric = "0.20.1"
 dep.fzzy_config.coords = "me.fzzyhmstrs:$id:$version"
 dep.fzzy_config.slug = "fzzy-config"
 dep.sodium.coords = "net.caffeinemc:$id-$loader:$version"
@@ -95,17 +95,29 @@ required.fzzy_config = "0.7.6+26.2+neoforge"
 
 ["26.3"]
 mod.mc_releases = ["26.3"]
-#loader.neo = "26.2.0.36-beta"
+loader.neo = "26.3.0.119"
 dep.mixson.coords = "maven.modrinth:$id:$version"
 required.mixson = "2.2.0"
-runtime.sodium = "0.9.2+mc26.3"
+runtime.sodium = "0.9.4-beta.3+mc26.3"
 
 [fabric."26.3"]
 mod.mc_compat = "~26.3"
 required.fabric-api = "0.160.5+26.3"
-required.fzzy_config = "0.7.7+26.3"
+required.fzzy_config = "0.7.7+fix3+26.3"
 runtime.modmenu = "21.0.0-beta.1"
 
-#[neoforge."26.2"]
-#mod.mc_compat = "[26.3, 26.4)"
-#required.fzzy_config = "0.7.6+26.2+neoforge"
+[neoforge."26.3"]
+mod.mc_compat = "[26.3, 26.4)"
+required.fzzy_config = "0.7.7+fix3+26.3+neoforge"
+
+
+["26.4"]
+mod.mc_releases = ["26.4"]
+dep.mixson.coords = "maven.modrinth:$id:$version"
+required.mixson = "2.2.1"
+
+[fabric."26.4"]
+mod.mc_compat = "~26.4"
+required.fabric-api = "0.169.0+26.4"
+required.fzzy_config = "0.7.7+26.4"
+runtime.modmenu = "22.0.0-beta.1"

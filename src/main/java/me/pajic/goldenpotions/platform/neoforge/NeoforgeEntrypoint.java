@@ -4,19 +4,27 @@ package me.pajic.goldenpotions.platform.neoforge;
 
 /*import me.pajic.goldenpotions.GoldenPotions;
 import me.pajic.goldenpotions.potion.ModPotions;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.alchemy.Potions;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
+//? if >=26.3 {
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
+//?} else {
+/^import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.alchemy.Potions;
+import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
+^///?}
 
 @Mod(GoldenPotions.MOD_ID)
 @EventBusSubscriber(modid = GoldenPotions.MOD_ID)
@@ -57,7 +65,20 @@ public class NeoforgeEntrypoint {
         }
     }
 
+    //? if >=26.3 {
     @SubscribeEvent
+    private static void initPacks(AddPackFindersEvent event) {
+        event.addPackFinders(
+                GoldenPotions.id("resourcepacks/brewing_recipes"),
+                PackType.SERVER_DATA,
+                Component.translatable("goldenpotions.pack.brewing_recipes"),
+                PackSource.BUILT_IN,
+                true,
+                Pack.Position.TOP
+        );
+    }
+    //?} else {
+    /^@SubscribeEvent
     private static void initBrewing(RegisterBrewingRecipesEvent event) {
         event.getBuilder().addMix(
                 Potions.AWKWARD,
@@ -80,5 +101,6 @@ public class NeoforgeEntrypoint {
                 BuiltInRegistries.POTION.wrapAsHolder(ModPotions.LIFE_ELIXIR)
         );
     }
+    ^///?}
 }
 *///?}
